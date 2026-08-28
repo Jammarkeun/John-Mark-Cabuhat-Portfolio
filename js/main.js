@@ -9,28 +9,48 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const touch   = window.matchMedia('(hover: none)').matches;
 
-    /* ══════════ Preloader ══════════ */
-    function runPreloader() {
-        const el    = document.getElementById('preloader');
-        const count = document.getElementById('preloaderCount');
-        const bar   = document.getElementById('preloaderBar');
+    /* ══════════ Loader ══════════ */
+    /* Progress drives --p, which floods the peach copy of the name through
+       the dim one. The stack word is mapped to the same progress so the last
+       item lands exactly as the letters finish filling. */
+    const STACK = ['html', 'css', 'javascript', 'php', 'mysql', 'bootstrap', 'git'];
+
+    function runLoader() {
+        const el   = document.getElementById('preloader');
+        const word = document.getElementById('loaderWord');
         if (!el) { finish(); return; }
 
-        const dur   = reduced ? 300 : 1400;
+        if (reduced) {
+            el.style.setProperty('--p', '100%');
+            el.classList.add('is-done');
+            finish();
+            setTimeout(() => el.remove(), 400);
+            return;
+        }
+
+        const dur   = 1650;
         const start = performance.now();
+        let shown   = -1;
 
         function step(now) {
-            const p = Math.min((now - start) / dur, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            const val = Math.round(eased * 100);
-            if (count) count.textContent = String(val).padStart(2, '0');
-            if (bar) bar.style.width = val + '%';
-            if (p < 1) { requestAnimationFrame(step); return; }
+            const t = Math.min((now - start) / dur, 1);
+            // Smoothstep, not easeOut — an easeOut fills the name in a rush
+            // and then visibly crawls the last few letters.
+            const eased = t * t * (3 - 2 * t);
+
+            el.style.setProperty('--p', (eased * 100).toFixed(2) + '%');
+
+            const i = Math.min(Math.floor(eased * STACK.length), STACK.length - 1);
+            if (word && i !== shown) { word.textContent = STACK[i]; shown = i; }
+
+            if (t < 1) { requestAnimationFrame(step); return; }
+
+            // Hold the finished name for a beat, then open the slats.
             setTimeout(() => {
                 el.classList.add('is-done');
                 finish();
-                setTimeout(() => el.remove(), 1200);
-            }, 180);
+                setTimeout(() => el.remove(), 1600);
+            }, 200);
         }
         requestAnimationFrame(step);
     }
@@ -244,7 +264,7 @@
         initMagnetic();
         initLazy();
         initSmoothScroll();
-        runPreloader();
+        runLoader();
     }
 
     if (document.readyState === 'loading') {

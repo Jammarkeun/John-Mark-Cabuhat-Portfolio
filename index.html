@@ -30,13 +30,23 @@
 </head>
 <body>
 
-<!-- ══════════ PRELOADER ══════════ -->
-<div class="preloader" id="preloader">
-    <div class="preloader__inner">
-        <span class="preloader__name">John Mark</span>
-        <span class="preloader__count" id="preloaderCount">00</span>
+<!-- ══════════ LOADER ══════════ -->
+<div class="loader" id="preloader">
+    <div class="loader__slats" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
-    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+
+    <div class="loader__inner">
+        <div class="loader__word">
+            <h2 class="loader__name loader__name--ghost" aria-label="John Mark Cabuhat"><i>J</i><i>o</i><i>h</i><i>n</i><i class="sp"></i><i>M</i><i>a</i><i>r</i><i>k</i></h2>
+            <h2 class="loader__name loader__name--fill" aria-hidden="true"><i>J</i><i>o</i><i>h</i><i>n</i><i class="sp"></i><i>M</i><i>a</i><i>r</i><i>k</i></h2>
+        </div>
+
+        <p class="loader__meta">
+            <span class="loader__dot"></span>
+            <span class="loader__stack" id="loaderWord">html</span>
+        </p>
+    </div>
 </div>
 
 <!-- ══════════ CUSTOM CURSOR ══════════ -->

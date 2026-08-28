@@ -191,4 +191,18 @@ body.is-ready .nav { opacity: 1; transform: none; }
     .split-line__inner,
     .split-word__inner { transform: none !important; }
     .marquee__track { animation: none; }
+
+    .loader__name i,
+    .loader__meta { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .loader__dot { animation: none !important; }
+}
+
+/* ── Loader ────────────────────────────────────────────────────────────── */
+@keyframes letterSet {
+    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
