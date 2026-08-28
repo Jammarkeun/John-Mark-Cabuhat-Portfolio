@@ -111,6 +111,14 @@
         card.addEventListener('click', () => open(items[i]));
     });
 
+    // The folder in the display block opens the viewer at the first card.
+    const folder = document.getElementById('certFolder');
+    if (folder) {
+        folder.addEventListener('click', () => {
+            if (visible.length) open(visible[0]);
+        });
+    }
+
     document.getElementById('lbClose').addEventListener('click', close);
     document.getElementById('lbPrev').addEventListener('click', () => step(-1));
     document.getElementById('lbNext').addEventListener('click', () => step(1));

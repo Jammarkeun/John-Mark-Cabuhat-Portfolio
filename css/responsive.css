@@ -133,7 +133,7 @@
 
     .workhead__big { font-size: 34vw; }
     .workhead--alt .workhead__big { font-size: 30vw; }
-    .workhead__folder { margin-top: -8vw; min-width: 160px; min-height: 120px; }
+    .workhead__folder { margin-top: -1vw; min-width: 160px; min-height: 120px; }
 
     .certs__grid { grid-template-columns: 1fr; }
     .certs__filters { gap: .35rem; }
@@ -203,6 +203,14 @@
 @media (hover: none) {
     .cursor { display: none !important; }
     .card:hover { transform: none; }
+
+    /* No hover on touch, so the folder rests mid-fan — enough to read as
+       certificates without colliding with the copy underneath. */
+    .workhead.is-in .folder__paper:nth-child(1) { transform: translate3d(-33%, -16%, 0) rotate(-13deg); }
+    .workhead.is-in .folder__paper:nth-child(2) { transform: translate3d(-17%, -25%, 0) rotate(-6deg); }
+    .workhead.is-in .folder__paper:nth-child(3) { transform: translate3d(0, -29%, 0)    rotate(0deg); }
+    .workhead.is-in .folder__paper:nth-child(4) { transform: translate3d(17%, -25%, 0)  rotate(6deg); }
+    .workhead.is-in .folder__paper:nth-child(5) { transform: translate3d(33%, -16%, 0)  rotate(13deg); }
 }
 
 /* ── Print ─────────────────────────────────────────────────────────────── */

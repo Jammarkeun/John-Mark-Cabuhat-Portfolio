@@ -639,6 +639,10 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 
 .workhead__folder {
     position: relative;
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
     width: 20vw;
     min-width: 190px;
     height: 15vw;
@@ -647,7 +651,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
     z-index: 4;
     perspective: 2000px;
 }
-.folder__back, .folder__front, .folder__papers { position: absolute; left: 0; right: 0; }
+.folder__back, .folder__front, .folder__stack { position: absolute; left: 0; right: 0; }
 .folder__back {
     bottom: 0;
     height: 82%;
@@ -663,25 +667,65 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
     border-radius: 8px 8px 0 0;
     background: #f0b28c;
 }
-.folder__papers {
-    bottom: 12%;
-    height: 66%;
-    margin: 0 8%;
-    border-radius: 6px;
-    background: var(--on-dark);
-    transition: transform .55s var(--ease);
+
+/* The papers are the real certificates. They sit stacked inside the folder
+   mouth, clipped by the front flap's z-index, and fan upward on hover. */
+.folder__stack {
+    bottom: 10%;
+    height: 74%;
+    margin: 0 7%;
+    z-index: 23;
 }
+.folder__paper {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .34);
+    transform-origin: 50% 100%;
+    transform: translate3d(0, 6%, 0) rotate(0deg);
+    transition: transform .75s var(--ease), box-shadow .5s var(--ease);
+    will-change: transform;
+}
+
+/* Resting fan — plays on scroll-in so touch visitors see the motion too. */
+.workhead.is-in .folder__paper:nth-child(1) { transform: translate3d(-11%, -3%, 0) rotate(-7deg); transition-delay: .30s; }
+.workhead.is-in .folder__paper:nth-child(2) { transform: translate3d(-5%, -6%, 0)  rotate(-3deg); transition-delay: .37s; }
+.workhead.is-in .folder__paper:nth-child(3) { transform: translate3d(0, -8%, 0)    rotate(0deg);  transition-delay: .44s; }
+.workhead.is-in .folder__paper:nth-child(4) { transform: translate3d(5%, -6%, 0)   rotate(3deg);  transition-delay: .51s; }
+.workhead.is-in .folder__paper:nth-child(5) { transform: translate3d(11%, -3%, 0)  rotate(7deg);  transition-delay: .58s; }
+
+/* Hover lifts them clear of the folder and spreads the fan wide. */
+.workhead__folder:hover .folder__paper,
+.workhead__folder:focus-visible .folder__paper { transition-delay: 0s; box-shadow: 0 18px 38px rgba(0, 0, 0, .45); }
+.workhead__folder:hover .folder__paper:nth-child(1),
+.workhead__folder:focus-visible .folder__paper:nth-child(1) { transform: translate3d(-62%, -58%, 0) rotate(-21deg); }
+.workhead__folder:hover .folder__paper:nth-child(2),
+.workhead__folder:focus-visible .folder__paper:nth-child(2) { transform: translate3d(-31%, -76%, 0) rotate(-10deg); }
+.workhead__folder:hover .folder__paper:nth-child(3),
+.workhead__folder:focus-visible .folder__paper:nth-child(3) { transform: translate3d(0, -84%, 0)    rotate(0deg); }
+.workhead__folder:hover .folder__paper:nth-child(4),
+.workhead__folder:focus-visible .folder__paper:nth-child(4) { transform: translate3d(31%, -76%, 0)  rotate(10deg); }
+.workhead__folder:hover .folder__paper:nth-child(5),
+.workhead__folder:focus-visible .folder__paper:nth-child(5) { transform: translate3d(62%, -58%, 0)  rotate(21deg); }
+
 .folder__front {
     bottom: 0;
     height: 70%;
+    z-index: 24;
     border-radius: 8px 8px 14px 14px;
     background: linear-gradient(180deg, #ffc9a6, #f99e76);
     transform-origin: 50% 100%;
     transform: rotateX(-16deg);
     transition: transform .55s var(--ease);
 }
-.workhead__folder:hover .folder__front { transform: rotateX(-42deg); }
-.workhead__folder:hover .folder__papers { transform: translateY(-22%); }
+.workhead__folder:hover .folder__front,
+.workhead__folder:focus-visible .folder__front { transform: rotateX(-52deg); }
 
 .workhead__copy {
     margin-top: 2.2rem;
