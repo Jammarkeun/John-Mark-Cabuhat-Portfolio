@@ -3,568 +3,749 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Mark Cabuhat - Web Developer Portfolio</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
+    <title>John Mark Cabuhat — Web Developer</title>
+    <meta name="description" content="John Mark D. Cabuhat — web developer from Cavinti, Laguna. I build web systems, landing pages and interfaces with PHP, MySQL and JavaScript.">
+
+    <meta property="og:title" content="John Mark Cabuhat — Web Developer">
+    <meta property="og:description" content="I build web systems, landing pages and interfaces that people actually use.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23191614'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23ffbc95' text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Smooth scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                <span class="brand-text">Portfolio</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
-                <button class="theme-toggle ms-3" id="themeToggle">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
-        </div>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div class="preloader" id="preloader">
+    <div class="preloader__inner">
+        <span class="preloader__name">John Mark</span>
+        <span class="preloader__count" id="preloaderCount">00</span>
+    </div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+</div>
+
+<!-- ══════════ CUSTOM CURSOR ══════════ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__label" id="cursorLabel"></span>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+    <a class="nav__name" href="#top" data-cursor="home">
+        <span>John</span><span>Mark</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+        <a class="nav__link" href="#services">Services</a>
+        <a class="nav__link" href="#certs">Certs</a>
+        <a class="nav__link" href="#work">Work</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#contact">Contact</a>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-background">
-            <div class="gradient-overlay"></div>
-            <div class="floating-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
-            </div>
+    <div class="nav__utils">
+        <div class="nav__social">
+            <a href="https://github.com/Jammarkeun" target="_blank" rel="noopener" aria-label="GitHub">Gh</a>
+            <a href="https://www.facebook.com/johnmark.dungcacabuhat" target="_blank" rel="noopener" aria-label="Facebook">Fb</a>
+            <a href="https://www.instagram.com/jmrkeun/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a>
         </div>
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6">
-                    <div class="hero-content fade-in-up">
-                        <h1 class="hero-title">
-                            Hi, I'm <span class="text-gradient">John Mark Cabuhat</span>
-                        </h1>
-                        <h2 class="hero-subtitle">
-                            <span id="typed-text"></span>
-                            <span class="cursor">|</span>
-                        </h2>
-                        <p class="hero-description">
-                            I'm a passionate web developer with a knack for creating beautiful and functional websites. 
-                            I specialize in crafting digital experiences that are not only visually appealing but also user-friendly.
-                        </p>
-                        <div class="hero-buttons">
-                            <a href="#projects" class="btn btn-primary btn-glow">View My Work</a>
-                            <a href="#contact" class="btn btn-outline">Get In Touch</a>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://github.com/Jammarkeun" class="social-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://www.facebook.com/johnmark.dungcacabuhat" class="social-link"><i class="fab fa-facebook"></i></a>
-                            <a href="https://www.instagram.com/jmrkeun/" class="social-link"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="hero-image fade-in-right">
-                        <div class="image-container">
-                            <img src="images/Jmmrk.png" alt="Profile" class="profile-img">
-                            <div class="image-glow"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
+        <button class="nav__theme" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="nav__burger" id="navBurger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+</header>
 
-    <!-- About Section -->
-    <section id="about" class="about-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title text-center fade-in-up">About Me</h2>
-                    <div class="section-divider"></div>
-                </div>
-            </div>
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="about-image fade-in-left">
-                        <div class="image-frame">
-                            <img src="images/jm.jpg" alt="About Me" class="img-fluid">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="about-content fade-in-right">
-                        <h3>Creative Developer & Problem Solver</h3>
-                        <p>
-                            I'm a passionate 3rd year BSIT student web developer with 3 years of experience creating 
-                            digital solutions that make a difference. I love turning complex 
-                            problems into simple, beautiful designs.
-                        </p>
-                        <p>
-                            My journey in web development started with a curiosity for how things work. 
-                            Over the years, I've honed my skills in various technologies and frameworks, 
-                            always striving to learn and grow.
-                        </p>
-                        <div class="about-stats">
-                            <div class="stat-item">
-                                <h4 class="stat-number" data-target="8">0</h4>
-                                <p>Projects Completed</p>
-                            </div>
-                            <div class="stat-item">
-                                <h4 class="stat-number" data-target="3">0</h4>
-                                <p>Years Experience</p>
-                            </div> 
-                            <div class="stat-item">
-                                <h4 class="stat-number" data-target="0">0</h4>
-                                <p>Clients (I'm starting)</p>
-                            </div>
-                        </div>
-                        <a href="#contact" class="btn btn-primary">Let's Work Together</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="top">
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title text-center fade-in-up">Skills & Technologies</h2>
-                    <div class="section-divider"></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="skills-content fade-in-left">
-                        <h3>Technical Skills</h3>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>PHP</span>
-                                <span>90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>HTML/CSS</span>
-                                <span>85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>MySQL</span>
-                                <span>80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>Git & GitHub</span>
-                                <span>60%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="60%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>JavaScript</span>
-                                <span>45%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="45%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>Python</span>
-                                <span>40%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="40%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>React</span>
-                                <span>20%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="20%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span>Node.js</span>
-                                <span>20%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="20%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="tech-icons fade-in-right">
-                        <h3>Technologies I Use</h3>
-                        <div class="tech-grid">
-                            <div class="tech-item">
-                                <i class="fab fa-html5"></i>
-                                <span>HTML5</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-css3-alt"></i>
-                                <span>CSS3</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-js-square"></i>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-react"></i>
-                                <span>React</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-node-js"></i>
-                                <span>Node.js</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-python"></i>
-                                <span>Python</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-git-alt"></i>
-                                <span>Git</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-bootstrap"></i>
-                                <span>Bootstrap</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-mysql"></i>
-                                <span>MySql</span>
-                            </div>
-                            <div class="tech-item">
-                                <i class="fab fa-php"></i>
-                                <span>PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+    <div class="hero__frame">
+        <div class="hero__media">
+            <img src="images/Jmmrk.png" alt="John Mark Cabuhat" class="hero__portrait">
+            <div class="hero__veil"></div>
+            <div class="hero__grain"></div>
         </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title text-center fade-in-up">Featured Projects</h2>
-                    <div class="section-divider"></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/tfh(web).png" alt="TFH-CHURCH Web System">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                    <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <h4>TFH-CHURCH Web System</h4>
-                            <p>Modern church web system built with HTML, CSS, Bootstrap, JS and PHP for backend</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">Bootstrap</span>
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/skillswap(web).png" alt="SkillSwap Web System">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                    <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <h4>SkillSwap Web System</h4>
-                            <p>Collaborative platform for skill sharing and learning</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">Bootstrap</span>
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/greenbite(web).png" alt="GreenBite Shop">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                    <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <h4>GreenBite Shop</h4>
-                            <p>E-commerce platform for organic food products</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">Bootstrap</span>
-                                <span class="tech-tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="hero__top">
+            <p class="eyebrow eyebrow--light">Available for work — 2026</p>
         </div>
-    </section>
-    <!-- Landing Pages Section -->
-    <section id="landing-pages" class="projects-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title text-center fade-in-up">Landing Pages</h2>
-                    <div class="section-divider"></div>
-                </div>
-            </div>
-        <div class="row">
-            <!-- Landing Page 1 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="project-card fade-in-up">
-                    <div class="project-image">
-                        <img src="images/greenbit landingpage.png" alt="SaaS Startup Landing Page">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h4>GreenBite</h4>
-                        <p>Modern landing page for a food delivery service with smooth animations and CTA sections.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                            <span class="tech-tag">Bootstrap</span>
-                            <span class="tech-tag">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
+
+        <div class="hero__bottom">
+            <h1 class="hero__title" data-split="lines">
+                Web Developer<br>&amp; Systems Builder
+            </h1>
+
+            <div class="hero__meta">
+                <p class="hero__role">4th Year BSIT · Cavinti, Laguna</p>
+                <p class="hero__line" data-split="words">
+                    4 years <em>building</em> systems people actually <em>use</em>
+                </p>
             </div>
 
-            <!-- Landing Page 2 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="project-card fade-in-up">
-                    <div class="project-image">
-                        <img src="images/shutter&light landingpage.png" alt="Fitness App Landing Page">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h4>Shutter & Light</h4>
-                        <p>Responsive landing page for a photography studio with vibrant visuals and signup flow.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                            <span class="tech-tag">Tailwind</span>
-                            <span class="tech-tag">GSAP</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="hero__cues">
+                <a href="#work" class="cue cue--click" data-cursor="open">
+                    <span class="cue__dot"></span> click
+                </a>
+                <a href="#services" class="cue cue--scroll">
+                    scroll <span class="cue__arrow"></span>
+                </a>
             </div>
+        </div>
 
-            <!-- Landing Page 3 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="project-card fade-in-up">
-                    <div class="project-image">
-                        <img src="images/pawfect landingpage.png" alt="Event Conference Landing Page">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h4>Pawfect</h4>
-                        <p>Landing page for a pet adoption service with vibrant visuals and a user-friendly interface.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">Alpine.js</span>
-                        </div>
-                    </div>
+        <!-- floating shapes -->
+        <span class="shape shape--pill" data-speed="0.06"></span>
+        <span class="shape shape--circle" data-speed="-0.04"></span>
+        <span class="shape shape--hex" data-speed="0.09"></span>
+        <span class="shape shape--square" data-speed="-0.07"></span>
+    </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+        <span>PHP</span><span class="marquee__dot">●</span>
+        <span>MySQL</span><span class="marquee__dot">●</span>
+        <span>JavaScript</span><span class="marquee__dot">●</span>
+        <span>Bootstrap</span><span class="marquee__dot">●</span>
+        <span>HTML5</span><span class="marquee__dot">●</span>
+        <span>CSS3</span><span class="marquee__dot">●</span>
+        <span>Git</span><span class="marquee__dot">●</span>
+        <span>React</span><span class="marquee__dot">●</span>
+        <span>Node.js</span><span class="marquee__dot">●</span>
+        <span>Python</span><span class="marquee__dot">●</span>
+    </div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="services" id="services">
+    <div class="services__head">
+        <p class="eyebrow">Developer &amp; Builder</p>
+        <h2 class="services__intro" data-split="lines">I help teams ship projects like:</h2>
+    </div>
+
+    <div class="services__grid">
+        <article class="service" data-reveal>
+            <span class="service__idx">01</span>
+            <h3 class="service__title">Web Systems &amp; Dashboards</h3>
+            <p class="service__copy">Full-stack systems built on PHP and MySQL that handle real workloads and real users.</p>
+            <div class="service__stack">
+                <span>PHP</span><span>MySQL</span><span>Bootstrap</span>
+            </div>
+        </article>
+
+        <article class="service" data-reveal>
+            <span class="service__idx">02</span>
+            <h3 class="service__title">Landing Pages</h3>
+            <p class="service__copy">High-converting pages built to load fast and look sharp on every screen size.</p>
+            <div class="service__stack">
+                <span>HTML</span><span>Tailwind</span><span>GSAP</span>
+            </div>
+        </article>
+
+        <article class="service" data-reveal>
+            <span class="service__idx">03</span>
+            <h3 class="service__title">Frontend Interfaces</h3>
+            <p class="service__copy">Responsive, accessible interfaces with motion that feels intentional — never decorative.</p>
+            <div class="service__stack">
+                <span>JavaScript</span><span>React</span><span>CSS3</span>
+            </div>
+        </article>
+
+        <article class="service" data-reveal>
+            <span class="service__idx">04</span>
+            <h3 class="service__title">Backend &amp; Databases</h3>
+            <p class="service__copy">Clean schemas and endpoints that keep data fast, safe, and easy to grow into.</p>
+            <div class="service__stack">
+                <span>Node.js</span><span>Python</span><span>Git</span>
+            </div>
+        </article>
+    </div>
+
+    <div class="services__foot">
+        <p class="services__nudge">Curious?… Check out my work</p>
+        <span class="services__rule"></span>
+        <p class="services__nudge services__nudge--dim">Or keep scrolling</p>
+    </div>
+</section>
+
+<!-- ══════════ CERTIFICATIONS TITLE ══════════ -->
+<section class="workhead" id="certs">
+    <h2 class="workhead__big" aria-label="Certs">
+        <span>C</span><span>e</span><span>r</span><span>t</span><span>s</span>
+    </h2>
+    <div class="workhead__folder" data-cursor="view">
+        <span class="folder__back"></span>
+        <span class="folder__papers"></span>
+        <span class="folder__front"></span>
+    </div>
+    <p class="workhead__copy">Credentials earned from Cisco Networking Academy, AWS and DICT. Click any one to view it full size.</p>
+</section>
+
+<!-- ══════════ CERTIFICATIONS GRID ══════════ -->
+<section class="certs">
+    <div class="certs__head">
+        <p class="eyebrow">10 credentials &middot; 2025&ndash;2026</p>
+        <h3 class="certs__title" data-split="lines">Proof of the work behind the work</h3>
+    </div>
+
+    <div class="certs__filters" role="group" aria-label="Filter certifications">
+        <button class="cfilter is-active" data-filter="all" type="button">All</button>
+        <button class="cfilter" data-filter="cloud" type="button">Cloud</button>
+        <button class="cfilter" data-filter="networking" type="button">Networking</button>
+        <button class="cfilter" data-filter="programming" type="button">Programming</button>
+        <button class="cfilter" data-filter="security" type="button">Security</button>
+        <button class="cfilter" data-filter="foundations" type="button">Foundations</button>
+    </div>
+
+    <div class="certs__grid" id="certsGrid">
+        <button class="cert" data-reveal data-cat="foundations" data-index="0"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Using Computer and Mobile Devices">
+            <span class="cert__media">
+                <img src="images/certs/cisco-computer-mobile-devices.png" alt="Using Computer and Mobile Devices certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy &times; OpenEDG</span>
+                <span class="cert__title">Using Computer and Mobile Devices</span>
+                <span class="cert__foot">
+                    <time datetime="2026-05-20">May 20, 2026</time>
+                    <span class="cert__cat">Foundations</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="networking" data-index="1"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Network Support and Security">
+            <span class="cert__media">
+                <img src="images/certs/cisco-network-support-security.png" alt="Network Support and Security certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy &middot; DICT-ITU DTC</span>
+                <span class="cert__title">Network Support and Security</span>
+                <span class="cert__foot">
+                    <time datetime="2026-05-08">May 08, 2026</time>
+                    <span class="cert__cat">Networking</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="networking" data-index="2"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Network Addressing and Basic Troubleshooting">
+            <span class="cert__media">
+                <img src="images/certs/cisco-network-addressing.png" alt="Network Addressing and Basic Troubleshooting certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy &middot; DICT-ITU DTC</span>
+                <span class="cert__title">Network Addressing and Basic Troubleshooting</span>
+                <span class="cert__foot">
+                    <time datetime="2026-04-29">Apr 29, 2026</time>
+                    <span class="cert__cat">Networking</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="networking" data-index="3"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Network Addressing — Course Completion">
+            <span class="cert__media">
+                <img src="images/certs/cisco-network-addressing-completion.png" alt="Network Addressing — Course Completion certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy</span>
+                <span class="cert__title">Network Addressing &mdash; Course Completion</span>
+                <span class="cert__foot">
+                    <time datetime="2026-04-29">Apr 29, 2026</time>
+                    <span class="cert__cat">Networking</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="cloud" data-index="4"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Data Engineering on AWS — Foundations">
+            <span class="cert__media">
+                <img src="images/certs/aws-data-engineering.png" alt="Data Engineering on AWS — Foundations certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">AWS Training &amp; Certification</span>
+                <span class="cert__title">Data Engineering on AWS &mdash; Foundations</span>
+                <span class="cert__foot">
+                    <time datetime="2026-03-23">Mar 23, 2026</time>
+                    <span class="cert__cat">Cloud</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="cloud" data-index="5"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Amazon Q — Generative AI-powered Assistant">
+            <span class="cert__media">
+                <img src="images/certs/aws-amazon-q.png" alt="Amazon Q — Generative AI-powered Assistant certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">AWS Training &amp; Certification</span>
+                <span class="cert__title">Amazon Q &mdash; Generative AI-powered Assistant</span>
+                <span class="cert__foot">
+                    <time datetime="2026-03-23">Mar 23, 2026</time>
+                    <span class="cert__cat">Cloud</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="security" data-index="6"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Cyber Safe, Cyber Strong: Empowering Women in the Digital World">
+            <span class="cert__media">
+                <img src="images/certs/dict-cyber-safe.png" alt="Cyber Safe, Cyber Strong: Empowering Women in the Digital World certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">DICT Caraga &times; Gogolook Philippines</span>
+                <span class="cert__title">Cyber Safe, Cyber Strong: Empowering Women in the Digital World</span>
+                <span class="cert__foot">
+                    <time datetime="2026-03-13">Mar 13, 2026</time>
+                    <span class="cert__cat">Security</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="cloud" data-index="7"
+                data-cursor="view" type="button"
+                aria-label="View certificate: AWS Cloud Quest: Cloud Practitioner">
+            <span class="cert__media">
+                <img src="images/certs/aws-cloud-quest.png" alt="AWS Cloud Quest: Cloud Practitioner certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">AWS Training &amp; Certification</span>
+                <span class="cert__title">AWS Cloud Quest: Cloud Practitioner</span>
+                <span class="cert__foot">
+                    <time datetime="2026-03-07">Mar 07, 2026</time>
+                    <span class="cert__cat">Cloud</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="programming" data-index="8"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Python Essentials 1">
+            <span class="cert__media">
+                <img src="images/certs/python-essentials-1.png" alt="Python Essentials 1 certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy &middot; Python Institute</span>
+                <span class="cert__title">Python Essentials 1</span>
+                <span class="cert__foot">
+                    <time datetime="2025-11-14">Nov 14, 2025</time>
+                    <span class="cert__cat">Programming</span>
+                </span>
+            </span>
+        </button>
+        <button class="cert" data-reveal data-cat="programming" data-index="9"
+                data-cursor="view" type="button"
+                aria-label="View certificate: Python Essentials 1 — Statement of Achievement">
+            <span class="cert__media">
+                <img src="images/certs/python-essentials-1-achievement.png" alt="Python Essentials 1 — Statement of Achievement certificate" loading="lazy">
+                <span class="cert__zoom"><i class="fas fa-expand"></i></span>
+            </span>
+            <span class="cert__body">
+                <span class="cert__issuer">Cisco Networking Academy &middot; Python Institute</span>
+                <span class="cert__title">Python Essentials 1 &mdash; Statement of Achievement</span>
+                <span class="cert__foot">
+                    <time datetime="2025-11-14">Nov 14, 2025</time>
+                    <span class="cert__cat">Programming</span>
+                </span>
+            </span>
+        </button>
+    </div>
+
+    <p class="certs__empty" id="certsEmpty" hidden>No certifications in this category yet.</p>
+</section>
+
+<!-- ══════════ WORK TITLE ══════════ -->
+<section class="workhead workhead--alt" id="work">
+    <h2 class="workhead__big" aria-label="Work">
+        <span>W</span><span>o</span><span>r</span><span>k</span>
+    </h2>
+    <p class="workhead__copy">Selected systems and pages I designed, built and shipped.</p>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section class="work">
+    <div class="work__head">
+        <p class="eyebrow">01 — Web Systems</p>
+        <h3 class="work__title" data-split="lines">Systems built to carry real weight</h3>
+    </div>
+
+    <div class="work__grid">
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/tfh(web).png" alt="TFH-CHURCH Web System" loading="lazy">
+                <span class="card__badge">System</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">TFH-CHURCH Web System</h4>
+                <p class="card__copy">A church management system with member records, events and announcements, built on a PHP + MySQL backend.</p>
+                <div class="card__tags">
+                    <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <a href="https://github.com/Jammarkeun" target="_blank" rel="noopener" class="card__link">Code <i class="fab fa-github"></i></a>
                 </div>
             </div>
+        </article>
+
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/skillswap(web).png" alt="SkillSwap Web System" loading="lazy">
+                <span class="card__badge">Platform</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">SkillSwap</h4>
+                <p class="card__copy">A collaborative platform where people trade skills instead of money — matching, profiles and session tracking.</p>
+                <div class="card__tags">
+                    <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <a href="https://github.com/Jammarkeun" target="_blank" rel="noopener" class="card__link">Code <i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/greenbite(web).png" alt="GreenBite Shop" loading="lazy">
+                <span class="card__badge">E-commerce</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">GreenBite Shop</h4>
+                <p class="card__copy">An e-commerce storefront for organic produce, with cart, checkout flow and an admin inventory panel.</p>
+                <div class="card__tags">
+                    <span>JavaScript</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>PHP</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <a href="https://github.com/Jammarkeun" target="_blank" rel="noopener" class="card__link">Code <i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ══════════ LANDING PAGES ══════════ -->
+<section class="work work--alt">
+    <div class="work__head">
+        <p class="eyebrow">02 — Landing Pages</p>
+        <h3 class="work__title" data-split="lines">Pages that load fast and convert</h3>
+    </div>
+
+    <div class="work__grid">
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/greenbit%20landingpage.png" alt="GreenBite landing page" loading="lazy">
+                <span class="card__badge">Landing</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">GreenBite</h4>
+                <p class="card__copy">Landing page for a food delivery service — scroll-triggered sections and a single, clear call to action.</p>
+                <div class="card__tags">
+                    <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/shutter%26light%20landingpage.png" alt="Shutter and Light landing page" loading="lazy">
+                <span class="card__badge">Landing</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">Shutter &amp; Light</h4>
+                <p class="card__copy">Portfolio landing page for a photography studio — full-bleed imagery, booking flow and GSAP transitions.</p>
+                <div class="card__tags">
+                    <span>HTML</span><span>CSS</span><span>Tailwind</span><span>GSAP</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-reveal data-cursor="open">
+            <div class="card__media">
+                <img src="images/pawfect%20landingpage.png" alt="Pawfect landing page" loading="lazy">
+                <span class="card__badge">Landing</span>
+            </div>
+            <div class="card__body">
+                <h4 class="card__title">Pawfect</h4>
+                <p class="card__copy">Pet adoption landing page with filterable listings and a friendly, low-friction enquiry form.</p>
+                <div class="card__tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Alpine.js</span>
+                </div>
+                <div class="card__links">
+                    <a href="#" class="card__link">Live <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ══════════ STATEMENT ══════════ -->
+<section class="statement" id="about">
+    <div class="statement__media">
+        <img src="images/jm.jpg" alt="John Mark Cabuhat" loading="lazy">
+        <div class="statement__veil"></div>
+    </div>
+    <h2 class="statement__text">
+        <span class="statement__l1">Good software</span>
+        <span class="statement__l2">takes time</span>
+        <span class="statement__l3">and working with me saves it</span>
+    </h2>
+</section>
+
+<!-- ══════════ BENEFITS ══════════ -->
+<section class="benefits">
+    <div class="benefits__head">
+        <p class="eyebrow">Why work with me</p>
+        <h3 class="benefits__title" data-split="lines">
+            People build with me because of my <em>care for craft + clear thinking</em>
+        </h3>
+    </div>
+
+    <ul class="benefits__list">
+        <li data-reveal><span class="check"><i class="fas fa-check"></i></span>I write clean, readable code the next developer can actually work with.</li>
+        <li data-reveal><span class="check"><i class="fas fa-check"></i></span>I care about the craft, from the first wireframe to the final deploy.</li>
+        <li data-reveal><span class="check"><i class="fas fa-check"></i></span>I build reusable components that keep an interface consistent as it grows.</li>
+        <li data-reveal><span class="check"><i class="fas fa-check"></i></span>I match your goals to the right stack instead of the trendy one.</li>
+    </ul>
+
+    <div class="stats">
+        <div class="stat">
+            <h4 class="stat__num" data-target="8">0</h4>
+            <p class="stat__label">Projects completed</p>
+        </div>
+        <div class="stat">
+            <h4 class="stat__num" data-target="4">0</h4>
+            <p class="stat__label">Years building</p>
+        </div>
+        <div class="stat">
+            <h4 class="stat__num" data-target="10">0</h4>
+            <p class="stat__label">Technologies used</p>
         </div>
     </div>
 </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title text-center fade-in-up">Get In Touch</h2>
-                    <div class="section-divider"></div>
-                </div>
+<!-- ══════════ SKILLS ══════════ -->
+<section class="skills" id="skills">
+    <div class="skills__head">
+        <p class="eyebrow">Toolkit</p>
+        <h3 class="skills__title" data-split="lines">What I reach for</h3>
+    </div>
+
+    <div class="skills__list">
+        <div class="skill" data-reveal>
+            <span class="skill__name">PHP</span>
+            <span class="skill__track"><span class="skill__fill" data-width="90"></span></span>
+            <span class="skill__pct">90</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">HTML / CSS</span>
+            <span class="skill__track"><span class="skill__fill" data-width="85"></span></span>
+            <span class="skill__pct">85</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">MySQL</span>
+            <span class="skill__track"><span class="skill__fill" data-width="80"></span></span>
+            <span class="skill__pct">80</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">Git &amp; GitHub</span>
+            <span class="skill__track"><span class="skill__fill" data-width="60"></span></span>
+            <span class="skill__pct">60</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">JavaScript</span>
+            <span class="skill__track"><span class="skill__fill" data-width="45"></span></span>
+            <span class="skill__pct">45</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">Python</span>
+            <span class="skill__track"><span class="skill__fill" data-width="40"></span></span>
+            <span class="skill__pct">40</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">React</span>
+            <span class="skill__track"><span class="skill__fill" data-width="20"></span></span>
+            <span class="skill__pct">20</span>
+        </div>
+        <div class="skill" data-reveal>
+            <span class="skill__name">Node.js</span>
+            <span class="skill__track"><span class="skill__fill" data-width="20"></span></span>
+            <span class="skill__pct">20</span>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CTA BAND ══════════ -->
+<a href="#contact" class="ctaband" data-cursor="talk">
+    <span class="ctaband__text">Let's talk</span>
+    <span class="ctaband__arrow"><i class="fas fa-arrow-right"></i></span>
+</a>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="contact" id="contact">
+    <div class="contact__left">
+        <h2 class="contact__title" data-split="lines">Let's build something people remember</h2>
+        <p class="contact__copy">
+            I'm open to internships, freelance builds and student collaborations —
+            from small landing pages to full web systems.
+        </p>
+
+        <div class="contact__details">
+            <a class="detail" href="mailto:cabuhatjohnmark34@gmail.com">
+                <span class="detail__label">Email</span>
+                <span class="detail__value">cabuhatjohnmark34@gmail.com</span>
+            </a>
+            <div class="detail">
+                <span class="detail__label">Phone</span>
+                <span class="detail__value">+69096943848</span>
             </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="contact-info fade-in-left">
-                        <h3>Let's Work Together</h3>
-                        <p>
-                            I'm always interested in new opportunities and exciting projects. 
-                            Whether you have a question or just want to say hi, feel free to reach out!
-                        </p>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h5>Email</h5>
-                                <p>cabuhatjohnmark34@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h5>Phone</h5>
-                                <p>+69096943848</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h5>Location</h5>
-                                <p>Cavinti Laguna, Philippines</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="contact-form fade-in-right">
-                        <form id="contact-form" class="glass-form">
-                            <div class="form-group">
-                                <input type="text" name="name" placeholder="Your Name" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" name="email" placeholder="Your Email" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="text" name="subject" placeholder="Subject" required>
-                            </div>
-                            <div class="form-group">
-                                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-glow w-100">
-                                <span class="btn-text">Send Message</span>
-                                <span class="btn-loading" style="display: none;">
-                                    <i class="fas fa-spinner fa-spin"></i> Sending...
-                                </span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
+            <div class="detail">
+                <span class="detail__label">Based in</span>
+                <span class="detail__value">Cavinti, Laguna, Philippines</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer py-4">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p>&copy; 2025 John Mark D. Cabuhat. All rights reserved.</p>
-                </div>
-                <div class="col-md-6">
-                    <div class="footer-social">
-                        <a href="https://github.com/Jammarkeun" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://www.facebook.com/johnmark.dungcacabuhat" class="social-link"><i class="fab fa-facebook"></i></a>
-                        <a href="https://twitter.com/jm_dcabuhat" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/jmrkeun/" class="social-link"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
+    <div class="contact__right">
+        <form id="contact-form" class="form" novalidate>
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Your name" required>
             </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Your email" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="subject" placeholder="Subject" required>
+            </div>
+            <div class="form-group">
+                <textarea name="message" placeholder="Tell me about the project" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--fill" data-cursor="send">
+                <span class="btn-text">Send message</span>
+                <span class="btn-loading" style="display:none;">
+                    <i class="fas fa-spinner fa-spin"></i> Sending…
+                </span>
+            </button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- ══════════ CERT LIGHTBOX ══════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+     aria-label="Certificate viewer" hidden>
+    <div class="lightbox__backdrop" data-close></div>
+
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close viewer">
+        <i class="fas fa-xmark"></i>
+    </button>
+
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous certificate">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next certificate">
+        <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <figure class="lightbox__figure">
+        <img id="lbImage" src="" alt="">
+        <figcaption class="lightbox__caption">
+            <span class="lightbox__issuer" id="lbIssuer"></span>
+            <span class="lightbox__title" id="lbTitle"></span>
+            <span class="lightbox__meta">
+                <span id="lbDate"></span>
+                <span class="lightbox__count" id="lbCount"></span>
+            </span>
+        </figcaption>
+    </figure>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+    <div class="footer__cols">
+        <div class="footer__col">
+            <p class="footer__label">Website made using</p>
+            <ul class="footer__stack">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GSAP</li><li>Lenis Scroll</li>
+            </ul>
         </div>
-    </footer>
+        <div class="footer__col">
+            <p class="footer__label">Contact</p>
+            <ul class="footer__stack">
+                <li><a href="mailto:cabuhatjohnmark34@gmail.com">Email</a></li>
+                <li><a href="https://github.com/Jammarkeun" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.facebook.com/johnmark.dungcacabuhat" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://twitter.com/jm_dcabuhat" target="_blank" rel="noopener">X</a></li>
+                <li><a href="https://www.instagram.com/jmrkeun/" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer__col footer__col--right">
+            <p class="footer__label">Say hello</p>
+            <a class="footer__mail" href="mailto:cabuhatjohnmark34@gmail.com">cabuhatjohnmark34@gmail.com</a>
+        </div>
+    </div>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="footer__name" aria-hidden="true">
+        <span>John</span><span>Mark</span>
+    </div>
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            // Initialize EmailJS with your public key
-            emailjs.init("DSYKXKfU9T6JEeWdp");
-        })();
-    </script>
+    <div class="footer__bar">
+        <p>Web Developer · BSIT</p>
+        <p>&copy; 2026 John Mark D. Cabuhat</p>
+        <p>Cavinti, Laguna</p>
+    </div>
+</footer>
 
-    <!-- Custom JS -->
-    <script src="js/animations.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/contact.js"></script>
-    
+<!-- ══════════ SCRIPTS ══════════ -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+    (function () {
+        if (window.emailjs) emailjs.init("DSYKXKfU9T6JEeWdp");
+    })();
+</script>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/certs.js"></script>
+<script src="js/contact.js"></script>
+
 </body>
 </html>
